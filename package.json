@@ -71,6 +71,11 @@
     ],
     "commands": [
       {
+        "category": "Marp Solicode",
+        "command": "marp-solicode.presenterMode",
+        "title": "Presenter Mode (Speaker Notes)"
+      },
+      {
         "category": "Marp",
         "command": "marp-solicode.export",
         "title": "Export Slide Deck..."

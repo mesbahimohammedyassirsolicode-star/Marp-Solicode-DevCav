@@ -6,6 +6,7 @@ import * as newMarpMarkdown from './commands/new-marp-markdown'
 import * as openExtensionSettings from './commands/open-extension-settings'
 import * as showQuickPick from './commands/show-quick-pick'
 import * as toggleMarpFeature from './commands/toggle-marp-feature'
+import { registerPresenterMode } from './commands/presenterMode'
 import diagnostics from './diagnostics/'
 import { collection as previewDiagnosticsCollection } from './diagnostics/preview'
 import { generateDiagnostics } from './diagnostics/preview/slide-content-overflow'
@@ -182,10 +183,12 @@ export const getExtendMarkdownIt = ({
   }
 }
 
-export const activate = ({ subscriptions }: ExtensionContext) => {
+export const activate = (context: ExtensionContext) => {
+  const { subscriptions } = context
   diagnostics(subscriptions)
   languageProvider(subscriptions)
   registerLM(subscriptions)
+  registerPresenterMode(context)
 
   subscriptions.push(
     previewDiagnosticsCollection,
