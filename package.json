@@ -1,0 +1,182 @@
+{
+  "name": "marp-solicode-devcav",
+  "displayName": "Marp Solicode DevCav",
+  "description": "Create, preview, and export Marp Markdown presentations natively in VS Code.",
+  "version": "0.1.0",
+  "publisher": "solicode-devcav",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "marp",
+    "markdown",
+    "presentation",
+    "slides",
+    "solicode"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --external:emitter --format=cjs --platform=node --sourcemap",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --external:emitter --format=cjs --platform=node --sourcemap --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package": "vsce package --no-dependencies"
+  },
+  "contributes": {
+    "markdown.markdownItPlugins": true,
+    "markdown.previewStyles": [
+      "./media/preview.css"
+    ],
+    "commands": [
+      {
+        "command": "marp-solicode.openPreview",
+        "title": "Open Marp Preview",
+        "category": "Marp Solicode",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "marp-solicode.toggleMarp",
+        "title": "Toggle Marp for Current Document",
+        "category": "Marp Solicode",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "marp-solicode.createDocument",
+        "title": "Create New Marp Presentation",
+        "category": "Marp Solicode",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "marp-solicode.exportDeck",
+        "title": "Export Slide Deck",
+        "category": "Marp Solicode",
+        "icon": "$(export)"
+      },
+      {
+        "command": "marp-solicode.selectTheme",
+        "title": "Select Theme",
+        "category": "Marp Solicode",
+        "icon": "$(paintcan)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "marp-solicode.openPreview",
+          "when": "editorLangId == markdown",
+          "group": "navigation@0"
+        },
+        {
+          "command": "marp-solicode.toggleMarp",
+          "when": "editorLangId == markdown",
+          "group": "navigation@1"
+        },
+        {
+          "command": "marp-solicode.exportDeck",
+          "when": "editorLangId == markdown",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "marp-solicode.toggleMarp",
+          "when": "editorLangId == markdown",
+          "group": "marp-solicode@1"
+        },
+        {
+          "command": "marp-solicode.selectTheme",
+          "when": "editorLangId == markdown",
+          "group": "marp-solicode@2"
+        },
+        {
+          "command": "marp-solicode.exportDeck",
+          "when": "editorLangId == markdown",
+          "group": "marp-solicode@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Marp Solicode DevCav",
+      "properties": {
+        "marp-solicode.enableHtml": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable HTML tags in Marp Markdown documents."
+        },
+        "marp-solicode.themes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "List of local CSS file paths (relative to workspace or absolute) for custom Marp themes."
+        },
+        "marp-solicode.defaultTheme": {
+          "type": "string",
+          "default": "default",
+          "description": "Default Marp theme when no theme directive is specified."
+        },
+        "marp-solicode.math": {
+          "type": "string",
+          "enum": [
+            "mathjax",
+            "katex",
+            "false"
+          ],
+          "default": "mathjax",
+          "description": "Math typesetting library for Marp."
+        },
+        "marp-solicode.export.defaultFormat": {
+          "type": "string",
+          "enum": [
+            "pdf",
+            "html",
+            "pptx",
+            "png",
+            "jpeg"
+          ],
+          "default": "pdf",
+          "description": "Default export format when exporting a Marp slide deck."
+        },
+        "marp-solicode.chromePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to Chrome, Chromium, or Edge executable for PDF/PPTX/image export."
+        }
+      }
+    },
+    "grammars": [
+      {
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "scopeName": "markdown.marp-solicode.directives",
+        "path": "./syntaxes/marp-directives.tmLanguage.json"
+      }
+    ]
+  },
+  "dependencies": {
+    "@marp-team/marp-cli": "^4.0.4",
+    "@marp-team/marp-core": "^4.0.0",
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.1.0"
+  }
+}

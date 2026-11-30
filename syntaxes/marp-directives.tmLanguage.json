@@ -1,0 +1,29 @@
+{
+  "scopeName": "markdown.marp-solicode.directives",
+  "injectionSelector": "L:text.html.markdown",
+  "patterns": [
+    {
+      "include": "#marp-comment-directive"
+    }
+  ],
+  "repository": {
+    "marp-comment-directive": {
+      "begin": "<!--\\s*(?=(?:_)?(?:paginate|header|footer|class|backgroundColor|backgroundImage|backgroundPosition|backgroundRepeat|backgroundSize|color|transition|theme|marp|size|style|headingDivider|math)\\b)",
+      "end": "-->",
+      "name": "comment.block.marp.directive.markdown",
+      "patterns": [
+        {
+          "match": "\\b(_?(?:paginate|header|footer|class|backgroundColor|backgroundImage|backgroundPosition|backgroundRepeat|backgroundSize|color|transition|theme|marp|size|style|headingDivider|math))\\s*(:)",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.marp.directive.markdown"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.marp.markdown"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

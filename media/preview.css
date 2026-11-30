@@ -1,0 +1,16 @@
+/* Scoped strictly to Marp Solicode DevCav rendered decks */
+.marp-solicode-deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 8px;
+}
+
+.marp-solicode-deck > div.marpit > svg {
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
