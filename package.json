@@ -376,7 +376,7 @@
       ]
     }
   },
-  "private": true,
+  
   "vsce": {
     "yarn": false
   },
