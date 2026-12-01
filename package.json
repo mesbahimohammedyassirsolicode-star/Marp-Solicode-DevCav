@@ -484,7 +484,7 @@
     "yaml": "^2.9.0"
   },
   "dependencies": {
-    "@marp-team/marp-cli": "^4.5.0",
+    "@marp-team/marp-cli": "^4.5.1",
     "open": "^11.0.0"
   },
   "allowScripts": {
