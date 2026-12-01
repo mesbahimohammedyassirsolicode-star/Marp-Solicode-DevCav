@@ -7,6 +7,7 @@ import * as openExtensionSettings from './commands/open-extension-settings'
 import * as showQuickPick from './commands/show-quick-pick'
 import * as toggleMarpFeature from './commands/toggle-marp-feature'
 import { registerPresenterMode } from './commands/presenterMode'
+import { registerSlideshow } from './commands/slideshow'
 import diagnostics from './diagnostics/'
 import { collection as previewDiagnosticsCollection } from './diagnostics/preview'
 import { generateDiagnostics } from './diagnostics/preview/slide-content-overflow'
@@ -189,6 +190,7 @@ export const activate = (context: ExtensionContext) => {
   languageProvider(subscriptions)
   registerLM(subscriptions)
   registerPresenterMode(context)
+  registerSlideshow(context)
 
   subscriptions.push(
     previewDiagnosticsCollection,

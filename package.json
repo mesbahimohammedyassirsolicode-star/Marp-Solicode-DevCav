@@ -69,11 +69,28 @@
         }
       }
     ],
+    "keybindings": [
+      {
+        "command": "marp-solicode.startSlideshow",
+        "key": "f5",
+        "when": "editorTextFocus && editorLangId == markdown"
+      }
+    ],
     "commands": [
       {
         "category": "Marp Solicode",
         "command": "marp-solicode.presenterMode",
         "title": "Presenter Mode (Speaker Notes)"
+      },
+      {
+        "category": "Marp Solicode",
+        "command": "marp-solicode.startSlideshow",
+        "title": "Start Slideshow (Fullscreen)"
+      },
+      {
+        "category": "Marp Solicode",
+        "command": "marp-solicode.startSlideshowWithNotes",
+        "title": "Start Slideshow with Notes (Fullscreen)"
       },
       {
         "category": "Marp",

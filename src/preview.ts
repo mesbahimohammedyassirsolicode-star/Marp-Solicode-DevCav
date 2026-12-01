@@ -28,6 +28,7 @@ export default function preview() {
             ? new OverflowTracker(postMessage)
             : undefined,
         }
+        document.documentElement.requestFullscreen?.().catch(() => {})
       } else {
         marpState?.browser.cleanup()
         marpState?.overflowTracker?.cleanup()
