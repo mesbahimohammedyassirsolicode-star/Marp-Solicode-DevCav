@@ -1,299 +1,164 @@
-# Marp for VS Code
+# Marp Solicode DevCav
 
-[![CircleCI](https://img.shields.io/circleci/project/github/marp-team/marp-vscode/main.svg?style=flat-square&logo=circleci)](https://circleci.com/gh/marp-team/marp-vscode/)
-[![Codecov](https://img.shields.io/codecov/c/github/marp-team/marp-vscode/main.svg?style=flat-square&logo=codecov)](https://codecov.io/gh/marp-team/marp-vscode)
-[![Visual Studio Marketplace](https://img.shields.io/github/v/release/marp-team/marp-vscode.svg?style=flat-square&label=VS%20Marketplace)](https://marketplace.visualstudio.com/items?itemName=marp-team.marp-vscode)
-[![Open VSX](https://img.shields.io/open-vsx/v/marp-team/marp-vscode?label=Open%20VSX&style=flat-square)](https://open-vsx.org/extension/marp-team/marp-vscode)
-[![LICENSE](https://img.shields.io/github/license/marp-team/marp-vscode.svg?style=flat-square)](./LICENSE)
+[![Visual Studio Marketplace](https://img.shields.io/badge/VS%20Marketplace-Marp%20Solicode%20DevCav-blue?style=flat-square&logo=visual-studio-code)](https://marketplace.visualstudio.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](./LICENSE)
+[![Version](https://img.shields.io/badge/version-0.1.0-orange.svg?style=flat-square)]()
 
-**Create slide deck written in [Marp] Markdown on VS Code.**
+**Create stunning slide decks written in Marp Markdown inside VS Code — SOLICODE DevCav Edition.**
 
-We will enhance your VS Code as the slide deck writer. Mark `marp: true`, and write your deck!
+Enhanced with dedicated presentation features, including **Presenter Mode & Speaker Notes support**, full-screen slideshow controls, directives IntelliSense, diagnostics, and seamless export capabilities.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/screenshot.png" width="800" />
-</p>
-
-See the documentation of [Marpit Markdown](https://marpit.marp.app/markdown) and [the features of Marp Core](https://github.com/marp-team/marp-core#features) about how to write.
-
-> Please refer **[https://marp.app/][marp]** for more details of Marp ecosystem. We have powerful tools for Marp Markdown: [Marpit Framework](https://marpit.marp.app/), [Marp Core](https://github.com/marp-team/marp-core), [CLI tool](https://github.com/marp-team/marp-cli) and so on.
-
-[marp]: https://marp.app/
-
-## Usage
-
-Marp features will be enabled when `marp: true` is written in a front-matter of Markdown document.
-
-```markdown
----
-marp: true
 ---
 
-# Your slide deck
+## Table of Contents
 
-Start writing!
-```
+- [Features](#features)
+- [How to Work With Marp Solicode DevCav](#how-to-work-with-marp-solicode-devcav)
+  - [1. Creating a Marp Markdown Document](#1-creating-a-marp-markdown-document)
+  - [2. Writing Speaker Notes & Presenter Mode](#2-writing-speaker-notes--presenter-mode)
+  - [3. Starting the Slideshow](#3-starting-the-slideshow)
+  - [4. Exporting Slide Decks](#4-exporting-slide-decks)
+- [Commands & Keybindings](#commands--keybindings)
+- [Extension Settings](#extension-settings)
+- [Developer Guide (Building & Testing)](#developer-guide-building--testing)
 
-You can create a new Marp Markdown document from **"New File..."** menu (<kbd>Alt</kbd> + <kbd>Ctrl</kbd> + <kbd>Win</kbd> + <kbd>N</kbd> / <kbd>Alt</kbd> + <kbd>Cmd</kbd> + <kbd>Ctrl</kbd> + <kbd>N</kbd>) to start writing a slide deck quickly.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/new-file.gif" alt="Create Marp Markdown" width="500" />
-</p>
-
-`marp: true` also can toggle by opening the quick picker from toolbar icon <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/toolbar-icon.png" width="16" height="16" /> and selecting **"Toggle Marp feature for current Markdown"**. (`markdown.marp.toggleMarpFeature`).
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/toggle.gif" alt="Toggle Marp preview" width="600" />
-</p>
+---
 
 ## Features
 
-### Preview Marp Markdown
+- **Markdown-First Slide Design**: Write slides using standard Markdown enhanced by [Marpit](https://marpit.marp.app/) and [Marp Core](https://github.com/marp-team/marp-core).
+- **Live Preview**: Real-time slide preview with active slide synchronization as you type.
+- **🎯 Presenter Mode & Speaker Notes**: Dedicated speaker notes view with timer, upcoming slide preview, and note delivery support.
+- **IntelliSense & Diagnostics**: Auto-completion, syntax highlighting, hover help, and diagnostic error-checking for Marp directives.
+- **Multi-Format Export**: Export decks directly to HTML, PDF, PPTX, and image formats (PNG/JPEG) via integrated [Marp CLI](https://github.com/marp-team/marp-cli).
+- **Custom Themes**: Easily apply remote or local workspace custom CSS themes.
 
-While enabled Marp features by `marp: true`, Marp for VS Code can preview your Marp Markdown with the same way as [a built-in Markdown preview](https://code.visualstudio.com/docs/languages/markdown#_markdown-preview).
+---
 
-In the preview, an active slide is highlighted based on the current position of the editor, as like as the regular Markdown preview. To disable this highlight, you can set `markdown.preview.markEditorSelection` setting to `false`.
+## How to Work With Marp Solicode DevCav
 
-> [!NOTE]
-> If you are not familiar with editing Markdown on VS Code, we recommend to learn what you can do in [VS Code documentation](https://code.visualstudio.com/docs/languages/markdown) at first.
+### 1. Creating a Marp Markdown Document
 
-### IntelliSense for Marp directives
-
-[Directives](https://marpit.marp.app/directives), the inherited feature from [Marpit framework](https://marpit.marp.app/), is an important syntax to write the deck in Marp.
-
-If enabled Marp feature by `marp: true`, Marp for VS Code extends [IntelliSense](https://code.visualstudio.com/docs/editor/intellisense) to support auto completion, syntax highlight, hover help, and diagnostics for Marp directives.
-
-#### Auto completion
-
-Marp for VS Code can suggest global/local directives supported by Marp ecosystem. We remember all so you may forget them! 😛
-
-Hit <kbd>Ctrl</kbd> + <kbd>Space</kbd> within [the front-matter](https://marpit.marp.app/directives?id=front-matter) or [HTML comment](https://marpit.marp.app/directives?id=html-comment) to show the list of directives. You can peek the help of selected directive by hitting <kbd>Ctrl</kbd> + <kbd>Space</kbd> again.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/auto-completion.gif" alt="Auto completion" width="400" />
-</p>
-
-Some directives such as `theme` and `paginate` are also supported auto completion for the value.
-
-#### Highlight and hover help
-
-The key of recognized directives are highlighted in the different color from the around. This visualization may help to find out meaningless definitions.
-
-And you can see the help of a defined directive by hovering cursor on the recognized directive.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/highlight-and-hover-help.png" alt="Highlight and hover help" width="426" />
-</p>
-
-#### Diagnostics
-
-Marp for VS Code can detect some basic problems in Marp directives. Diagnostics will help following our recommended way for writing slides.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/diagnostics.png" alt="Diagnostics" width="443" />
-</p>
-
-| Name                                 | Description                                                                                        | [Quick Fix] |
-| :----------------------------------- | :------------------------------------------------------------------------------------------------- | :---------: |
-| `define-math-global-directive`       | Recommend to declare math typesetting library via [`math` global directive][math global directive] |     ✅      |
-| `deprecated-color-setting-shorthand` | Check [obsoleted shorthands for setting slide colors][color setting shorthand]                     |     ✅      |
-| `deprecated-dollar-prefix`           | Check [obsoleted directives prefixed by `$`][dollar-prefix]                                        |     ✅      |
-| `ignored-math-global-directive`      | Report ignored `math` global directive if disabled math by the extension setting                   |             |
-| `overloading-global-directive`       | Find out overloaded global directives                                                              |             |
-| `unknown-size`                       | Notify if the specified [size preset] was not defined in a theme                                   |             |
-| `unknown-theme`                      | Notify a not recognized theme name                                                                 |             |
-
-[quick fix]: https://code.visualstudio.com/docs/editor/refactoring#_code-actions-quick-fixes-and-refactorings
-[dollar-prefix]: https://github.com/marp-team/marpit/issues/182
-[color setting shorthand]: https://github.com/marp-team/marpit/issues/331
-[math global directive]: https://github.com/marp-team/marp-core#math-global-directive
-[size preset]: https://github.com/marp-team/marp-core/tree/main/themes#size-name-width-height
-
-##### Experimental diagnostics
-
-Some of diagnostics are experimental. You can enable or disable them in the extension settings. Refer to ["Experimental settings"](#experimental-settings).
-
-| Name                        | Description                                                                                     | [Quick Fix] |
-| :-------------------------- | :---------------------------------------------------------------------------------------------- | :---------: |
-| 🧪 `slide-content-overflow` | Warn when the slide content in a preview overflows the safe area defined by the slide’s padding |             |
-
-### Export slide deck to HTML, PDF, PPTX, and image 🛡️
-
-We have integrated [Marp CLI][marp-cli] to export your deck into several formats.
-
-To export the content of active Markdown editor, open the quick pick from Marp icon on toolbar <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/toolbar-icon.png" width="16" height="16" /> and select **"Export slide deck..."**. (`markdown.marp.export`)
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/export.gif" alt="Export slide deck" width="600" />
-</p>
-
-You can also execute command from the Command Palette (<kbd>F1</kbd> or <kbd>Ctrl/Cmd+Shift+P</kbd>).
-
-[marp-cli]: https://github.com/marp-team/marp-cli/
-
-#### Supported file types
-
-- **HTML**
-- **PDF**
-- **PPTX** (PowerPoint document)
-- **PNG** (_First slide only)_
-- **JPEG** (_First slide only)_
-- **TXT** (_Notes only)_
-
-Default file type can choose by the `markdown.marp.exportType` setting.
-
-> [!IMPORTANT]
-> Exporting PDF, PPTX, and image formats requires to install any one of [Google Chrome](https://www.google.com/chrome/), [Chromium](https://www.chromium.org/), [Microsoft Edge](https://www.microsoft.com/edge), or [Firefox](https://www.mozilla.org/firefox/). You may control using browser and the custom path for the browser by `markdown.marp.browser` and `markdown.marp.browserPath` settings.
-
-> [!NOTE]
-> A legacy setting `markdown.marp.chromePath` is deprecated since v2. Please use `markdown.marp.browserPath` instead.
-
-#### Integration with AI agent
-
-Marp for VS Code also provides [the export tool](https://code.visualstudio.com/docs/chat/chat-tools) to [VS Code built-in AI agent](https://code.visualstudio.com/docs/agents/overview).
-
-By instructing in chat to export Markdown in the specified file format, AI agent can process the export using preferences in the current workspace.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/copilot-agent.png" alt="Integration with AI agent" width="280" />
-</p>
-
-### Use custom theme CSS 🛡️
-
-You can register and use [custom theme CSS for Marpit](https://marpit.marp.app/theme-css) / [Marp Core](https://github.com/marp-team/marp-core/tree/main/themes#readme) by setting `markdown.marp.themes`, that includes remote URLs, or relative paths to local files in the current workspace.
-
-```javascript
-// Please put `.vscode/settings.json` on your workspace
-{
-  "markdown.marp.themes": [
-    "https://example.com/foo/bar/custom-theme.css",
-    "./themes/your-theme.css"
-  ]
-}
-```
-
-It's very similar to [a way for using custom styles in ordinary Markdown preview](https://code.visualstudio.com/docs/languages/markdown#_using-your-own-css). The registered theme can use by specifying theme name in [`theme` global directive](https://marpit.marp.app/directives?id=theme).
-
-```css
-/* @theme your-theme */
-
-@import 'default';
-
-section {
-  background: #fc9;
-}
-```
+To enable Marp features in any Markdown file, include `marp: true` in the YAML front-matter:
 
 ```markdown
 ---
 marp: true
-theme: your-theme
+theme: default
+paginate: true
 ---
 
-# Use your own theme
+# Welcome to Marp Solicode DevCav
+
+Your powerful slide deck workspace in VS Code.
+
+---
+
+## Next Slide
+Start writing your content using standard Markdown!
 ```
 
-Markdown preview will reload updated theme CSS automatically when you edited the registered local CSS file. It's very useful for creating your own theme.
+You can also quickly create a new presentation file using the command palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and selecting **Marp Solicode: New Marp Markdown**.
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/custom-theme.gif" alt="Use custom theme" width="600" />
-</p>
+### 2. Writing Speaker Notes & Presenter Mode
 
-### Outline extension
+You can add speaker notes to any slide using HTML comments (`<!-- ... -->`) or standard Markdown note syntax:
 
-When Marp Markdown is enabled, you can use the extended [outline view](https://code.visualstudio.com/docs/languages/markdown#_outline-view) like following. They are enabled by default but you may disable by the `markdown.marp.outlineExtension` setting.
+```markdown
+---
+# Slide 1: Introduction
 
-#### Outline view for each slide
+This content is visible to the audience.
 
-We extend the outline view to support slide pages in Marp Markdown.
+<!--
+Speaker Notes:
+- Welcome the audience to SOLICODE DevCav session.
+- Emphasize the importance of clean code and modern workflows.
+-->
+```
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/outline.png" alt="Outline view for each slide" width="400" />
-</p>
+To launch **Presenter Mode** with your speaker notes:
+1. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`).
+2. Type and select **Marp Solicode: Presenter Mode (Speaker Notes)** (`marp-solicode.presenterManager`).
+3. Alternatively, click the Marp status/toolbar icon and select presenter view options.
 
-> [!TIP]
->
-> Please choose `Sort By: Position` from context menu of its panel if you see incorrect slide order.
+### 3. Starting the Slideshow
 
-#### Slide folding in editor
+You can instantly launch a fullscreen slideshow directly from your editor:
+- **Shortcut**: Press <kbd>F5</kbd> while editing any Markdown file with Marp enabled.
+- **Command Palette**: Run **Marp Solicode: Start Slideshow (Fullscreen)** (`marp-solicode.startSlideshow`).
+- **With Notes**: Run **Marp Solicode: Start Slideshow with Notes (Fullscreen)** (`marp-solicode.startSlideshowWithNotes`).
 
-You can fold the content of slide in editor while editing Marp Markdown.
+### 4. Exporting Slide Decks
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/marp-team/marp-vscode/main/docs/fold.gif" alt="Slide folding in editor" width="360" />
-</p>
+1. Click the Marp toolbar icon or open the Command Palette.
+2. Select **Marp Solicode: Export Slide Deck...** (`marp-solicode.export`).
+3. Choose your desired output format:
+   - **HTML** (Standalone, portable presentation)
+   - **PDF** (Professional document format)
+   - **PPTX** (Microsoft PowerPoint)
+   - **PNG / JPEG** (Slide images)
 
-### Security
+> [!IMPORTANT]
+> PDF, PPTX, and image exports require a modern browser installed on your system (Google Chrome, Chromium, Microsoft Edge, or Firefox).
 
-#### [Workspace Trust]
+---
 
-Some features that may met malicious are restricted in the untrusted workspace/window. Please read [VS Code's user guide][workspace trust] for details.
+## Commands & Keybindings
 
-Features may be restricted are marked by the shield icon 🛡️ in this documentation. Marp for VS Code is available even if the current workspace is not trusted but you can use only a basic Marp preview and IntelliSense.
+| Command ID | Title | Default Keybinding | Description |
+| :--- | :--- | :--- | :--- |
+| `marp-solicode.startSlideshow` | Start Slideshow (Fullscreen) | <kbd>F5</kbd> | Launch fullscreen presentation mode |
+| `marp-solicode.startSlideshowWithNotes` | Start Slideshow with Notes | — | Launch fullscreen presentation with speaker notes |
+| `marp-solicode.presenterMode` | Presenter Mode (Speaker Notes) | — | Open dedicated presenter notes panel |
+| `marp-solicode.export` | Export Slide Deck... | — | Export presentation to HTML, PDF, PPTX, etc. |
+| `marp-solicode.toggleMarpFeature` | Toggle Marp Feature | — | Enable/disable Marp for current document |
 
-[workspace trust]: https://code.visualstudio.com/docs/editing/workspaces/workspace-trust
+---
 
-#### HTML elements in Markdown 🛡️
+## Extension Settings
 
-In the trusted workspace, if Marp Markdown was included HTML elements, [only selectivity HTML elements by Marp](https://github.com/marp-team/marp-core/blob/main/src/html/allowlist.ts) can render by default. You can control which HTML elements will be rendered by setting the `markdown.marp.html` option,
+Marp Solicode DevCav provides configuration options under the `marp-solicode` namespace in your VS Code settings (`settings.json`):
 
-You can control which HTML elements will be rendered by setting the `markdown.marp.html` option. You can set it as `all` to allow all HTML elements, but could allow script injection from untrusted Markdown files. Use with caution.
+```json
+{
+  "marp-solicode.html": true,
+  "marp-solicode.themes": [
+    "./themes/solicode-theme.css"
+  ],
+  "marp-solicode.exportType": "pdf"
+}
+```
 
-In the untrusted workspace, HTML elements in Marp Markdown will be always ignored regardless of the selected option in `markdown.marp.html`.
+---
 
-> [!NOTE]
-> A legacy setting `markdown.marp.enableHtml` is deprecated since v2. Please use `markdown.marp.html` instead.
+## Developer Guide (Building & Testing)
 
-## Experimental settings
+If you are contributing to or building the extension from source:
 
-Some of settings are marked as experimental. These feature may be unstable and change the spec in the future.
+### Prerequisites
+- Node.js (v18+ recommended)
+- npm or yarn
 
-### [`markdown.marp.diagnostics.slideContentOverflow`](https://github.com/marp-team/marp-vscode/issues/519)
+### Installation & Compilation
+```bash
+# Install dependencies
+npm install
 
-Enables a diagnostic that warns when slide content overflows the safe area defined by the slide’s padding. This diagnostic is only available while the Markdown preview is open.
+# Compile TypeScript and build extension
+npm run compile
 
-It is helpful for identifying some potential presentation issues, such as cropped content, excessive content on a single page, and an unnatural layouts.
+# Package extension into .vsix
+npm run package
+```
 
-### [`markdown.marp.openExportedHtmlInIntegratedBrowser`](https://github.com/marp-team/marp-vscode/pull/555)
+### Running Tests
+```bash
+npm test
+```
 
-Use [VS Code integrated browser](https://code.visualstudio.com/docs/debugtest/integrated-browser) to open the exported HTML file when `markdown.marp.exportAutoOpen` setting is enabled. It requires VS Code v1.109 and later. This allows users to play presentations in VS Code tabs or external windows.
-
-- `off`: The exported HTML will open in the external browser app.
-- `tab`: The exported HTML will open in VS Code integrated browser as a new tab.
-- `window`: The exported HTML will open in VS Code integrated browser as a new window.
-
-Key features provided by the [Marp CLI `bespoke` template](https://github.com/marp-team/marp-cli#bespoke-template-default), such as [fragmented list](https://marpit.marp.app/fragmented-list) support, presenter view, and [transitions](https://github.com/marp-team/marp-cli/blob/main/docs/bespoke-transitions/README.md), also work in the VS Code integrated browser.
-
-### [`markdown.marp.pptx.editable`](https://github.com/marp-team/marp-vscode/pull/489)
-
-You can enable the experimental feature to export PPTX with editable contents, based on [Marp CLI's corresponding experimental option](https://github.com/marp-team/marp-cli#experimental-generate-editable-pptx---pptx-editable). This feature requires to install both of the compatible browser and [LibreOffice Impress](https://www.libreoffice.org/).
-
-If set this setting as `smart`, Marp for VS Code will try to export into editable PPTX first, and then fall back to the regular PPTX export (non-editable) if failed.
-
-### [`markdown.marp.strictPathResolutionDuringExport`](https://github.com/marp-team/marp-vscode/pull/367)
-
-This experimental setting is useful to improve the export result compatibility with VS Code preview. If enabled, the export command will try to resolve relative paths in Markdown from VS Code workspace that a Markdown file belongs.
-
-If disabled, or the Markdown does not belong to any workspace, the export command will resolve paths based on the local file system. This behavior is same as [Marp CLI](https://github.com/marp-team/marp-cli).
-
-## Web extension
-
-You can use Marp extension in VS Code for the Web environment like [vscode.dev](https://vscode.dev) and [github.dev](https://github.dev). Try opening https://github.dev/marp-team/marp-vscode/blob/main/docs/example.md, with an environment that has installed Marp extension.
-
-The web extension has some limitations:
-
-- _Export command cannot use_ because it is depending on Marp CLI that is not designed for Web. Please use VS Code that is installed to your local environment, or use either [VS Code Server](https://code.visualstudio.com/docs/remote/vscode-server) or [GitHub Codespaces](https://github.com/features/codespaces) if you wanted an environment working on Web.
-
-## Contributing
-
-Are you interested in contributing? Please see [CONTRIBUTING.md](.github/CONTRIBUTING.md) and [the common contributing guideline for Marp team](https://github.com/marp-team/.github/blob/master/CONTRIBUTING.md).
-
-## Author
-
-Managed by [@marp-team](https://github.com/marp-team).
-
-- <img src="https://github.com/yhatt.png" width="16" height="16"/> Yuki Hattori ([@yhatt](https://github.com/yhatt))
+---
 
 ## License
 
-This extension releases under the [MIT License](LICENSE).
+MIT License © SOLICODE DevCav & Marp Team. See [LICENSE](./LICENSE) for details.
