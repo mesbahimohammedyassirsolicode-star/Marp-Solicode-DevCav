@@ -80,22 +80,26 @@
       {
         "category": "Marp Solicode",
         "command": "marp-solicode.presenterMode",
-        "title": "Presenter Mode (Speaker Notes)"
+        "title": "Presenter Mode (Speaker Notes)",
+        "icon": "$(device-desktop)"
       },
       {
         "category": "Marp Solicode",
         "command": "marp-solicode.startSlideshow",
-        "title": "Start Slideshow (Fullscreen)"
+        "title": "Start Slideshow (Fullscreen)",
+        "icon": "$(screen-full)"
       },
       {
         "category": "Marp Solicode",
         "command": "marp-solicode.startSlideshowWithNotes",
-        "title": "Start Slideshow with Notes (Fullscreen)"
+        "title": "Start Slideshow with Notes (Fullscreen)",
+        "icon": "$(play)"
       },
       {
         "category": "Marp",
         "command": "marp-solicode.export",
-        "title": "Export Slide Deck..."
+        "title": "Export Slide Deck...",
+        "icon": "$(export)"
       },
       {
         "category": "Marp",
@@ -115,6 +119,25 @@
         "title": "Toggle Marp Feature For Current Markdown"
       }
     ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "marp-solicode.startSlideshow",
+          "when": "editorLangId == markdown",
+          "group": "navigation@1"
+        },
+        {
+          "command": "marp-solicode.presenterMode",
+          "when": "editorLangId == markdown",
+          "group": "navigation@2"
+        },
+        {
+          "command": "marp-solicode.export",
+          "when": "editorLangId == markdown",
+          "group": "navigation@3"
+        }
+      ]
+    },
     "configuration": {
       "type": "object",
       "title": "Marp for VS Code",
